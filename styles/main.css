@@ -1,0 +1,529 @@
+/* ============================================================
+   main.css
+   アプリ全体のデザインを定義するファイルです。
+   見た目をシンプルで使いやすくすることを意識しています。
+   ============================================================ */
+
+/* ---- リセット・基本設定 ---- */
+/* すべてのブラウザで同じように表示されるように余白などをリセットします */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* 幅の計算方法を統一する */
+  margin: 0;
+  padding: 0;
+}
+
+/* 基本のフォント・背景色・文字色 */
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+    Meiryo, sans-serif;
+  background-color: #f0f4f8;
+  color: #2d3748;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ---- ヘッダー（タイトル部分） ---- */
+.app-header {
+  background: linear-gradient(135deg, #2b6cb0, #1a365d);
+  color: white;
+  padding: 24px 32px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.app-header p {
+  font-size: 0.9rem;
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
+/* ---- メインコンテンツのレイアウト ---- */
+.app-container {
+  max-width: 960px;   /* 最大幅を設定して中央寄せ */
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ---- セクション（カード）の共通スタイル ---- */
+.section-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+/* セクションのタイトル */
+.section-card h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2b6cb0;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #bee3f8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- 音声入力セクション ---- */
+.voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* 音声入力ボタン */
+#voice-btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#voice-btn:hover {
+  background-color: #2b6cb0;
+}
+
+#voice-btn:active {
+  transform: scale(0.97);
+}
+
+/* 録音中のボタンスタイル */
+#voice-btn.recording {
+  background-color: #e53e3e;
+  animation: pulse 1.5s infinite; /* 点滅アニメーション */
+}
+
+/* 点滅アニメーション */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ---- 状態バッジ（録音中・待機中などの表示） ---- */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-badge.idle {
+  background-color: #e2e8f0;
+  color: #4a5568;
+}
+
+.status-badge.recording {
+  background-color: #fed7d7;
+  color: #c53030;
+}
+
+.status-badge.error {
+  background-color: #fed7d7;
+  color: #c53030;
+}
+
+/* ---- テキストエリア（文字起こし結果） ---- */
+.transcript-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  resize: vertical; /* 縦方向にのみリサイズ可 */
+  line-height: 1.7;
+  color: #2d3748;
+  background-color: #f7fafc;
+  transition: border-color 0.2s;
+}
+
+.transcript-area:focus {
+  outline: none;
+  border-color: #3182ce;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+}
+
+/* ---- ボタングループ ---- */
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* 汎用ボタンスタイル */
+.btn {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* プライマリボタン（青） */
+.btn-primary {
+  background-color: #3182ce;
+  color: white;
+}
+
+/* セカンダリボタン（グレー） */
+.btn-secondary {
+  background-color: #718096;
+  color: white;
+}
+
+/* サクセスボタン（緑） */
+.btn-success {
+  background-color: #38a169;
+  color: white;
+}
+
+/* デンジャーボタン（赤） */
+.btn-danger {
+  background-color: #e53e3e;
+  color: white;
+}
+
+/* ---- Gemini API設定 ---- */
+.gemini-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.gemini-toggle input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #3182ce;
+}
+
+#gemini-settings {
+  margin-top: 12px;
+  padding: 16px;
+  background-color: #ebf8ff;
+  border-radius: 8px;
+  border: 1px solid #bee3f8;
+}
+
+#gemini-settings label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #2b6cb0;
+}
+
+#gemini-api-key {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #90cdf4;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: white;
+}
+
+#gemini-status {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #4a5568;
+}
+
+/* ---- 解析結果カード ---- */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* 自動で2列に */
+  gap: 12px;
+}
+
+/* 各項目 */
+.result-item {
+  padding: 12px 14px;
+  background-color: #f7fafc;
+  border-radius: 8px;
+  border-left: 4px solid #bee3f8;
+}
+
+.result-item.notes-item {
+  grid-column: 1 / -1; /* 備考は横幅いっぱい使う */
+}
+
+.result-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.result-value {
+  font-size: 0.95rem;
+  color: #2d3748;
+  word-break: break-all;
+}
+
+/* データが入力されている場合 */
+.result-value.filled {
+  color: #2b6cb0;
+  font-weight: 500;
+}
+
+/* データが空の場合 */
+.result-value.empty {
+  color: #a0aec0;
+  font-style: italic;
+}
+
+/* ---- 入力フォーム ---- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 備考欄は全幅 */
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.form-input,
+.form-textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #2d3748;
+  background-color: #f7fafc;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #3182ce;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+}
+
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* ---- 保存ボタン ---- */
+.save-section {
+  text-align: center;
+  margin-top: 4px;
+}
+
+#save-btn {
+  padding: 14px 48px;
+  font-size: 1.05rem;
+  border-radius: 10px;
+}
+
+/* ---- トースト通知 ---- */
+/* 画面右下に一時的に表示するメッセージ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  z-index: 1000;
+  max-width: 360px;
+}
+
+/* 表示状態 */
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.success {
+  background-color: #38a169;
+}
+
+.toast.error {
+  background-color: #e53e3e;
+}
+
+.toast.info {
+  background-color: #3182ce;
+}
+
+/* ---- 音声コマンドのヒント ---- */
+.voice-command-hint {
+  font-size: 0.9rem;
+  color: #2b6cb0;
+  background-color: #ebf8ff;
+  border: 1px solid #bee3f8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+/* ---- 保存済み契約一覧 ---- */
+.empty-list {
+  color: #a0aec0;
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.saved-contract-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background-color: #f7fafc;
+  transition: box-shadow 0.2s;
+}
+
+.saved-contract-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.saved-contract-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.saved-contract-date {
+  font-size: 0.78rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.btn-icon:hover {
+  opacity: 1;
+  background-color: #fed7d7;
+}
+
+.saved-contract-summary {
+  font-size: 0.92rem;
+  color: #2d3748;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.load-btn {
+  font-size: 0.82rem;
+  padding: 6px 14px;
+}
+
+/* ---- フッター ---- */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: #a0aec0;
+  margin-top: 8px;
+}
+
+/* ---- レスポンシブ対応（スマートフォン） ---- */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .section-card {
+    padding: 16px;
+  }
+
+  .voice-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #voice-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .result-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

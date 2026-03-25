@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>契約書音声入力アプリ</title>
+    <!-- スタイルシートを読み込む -->
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+
+    <!-- ========== ヘッダー（タイトル部分） ========== -->
+    <header class="app-header">
+      <h1>📄 契約書 音声入力アプリ</h1>
+      <p>話すだけで契約書の内容を整理します。入力ミスや二重入力を減らしましょう。</p>
+    </header>
+
+    <!-- ========== メインコンテンツ ========== -->
+    <main class="app-container">
+
+      <!-- ① 音声入力セクション -->
+      <section class="section-card">
+        <h2>🎤 ステップ1：音声で契約内容を入力</h2>
+
+        <!-- 音声入力ボタンと状態表示 -->
+        <div class="voice-controls">
+          <button id="voice-btn" class="btn btn-primary">
+            🎤 音声入力を開始
+          </button>
+          <span id="voice-status" class="status-badge idle">待機中</span>
+        </div>
+
+        <!-- 音声テキスト変換結果の表示欄（直接編集も可能） -->
+        <textarea
+          id="transcript"
+          class="transcript-area"
+          placeholder="ここに音声認識の結果が表示されます。直接テキストを入力することもできます。
+
+例：「株式会社サンプルと2026年4月1日から1年間、契約金額50万円で契約します。担当は山田太郎様。住所は東京都渋谷区渋谷1丁目です。」"
+        ></textarea>
+
+        <!-- 操作ボタン -->
+        <div class="button-group">
+          <button id="analyze-btn" class="btn btn-primary">
+            📋 テキストを解析
+          </button>
+          <button id="dummy-btn" class="btn btn-secondary">
+            🔧 ダミーデータで試す
+          </button>
+          <button id="clear-btn" class="btn btn-danger">
+            🗑 クリア
+          </button>
+        </div>
+
+        <!-- Gemini API設定（オプション） -->
+        <div class="gemini-toggle">
+          <input type="checkbox" id="use-gemini" />
+          <label for="use-gemini">
+            ✨ Gemini APIを使って高精度解析する（APIキーが必要）
+          </label>
+        </div>
+
+        <!-- Gemini APIキーの入力欄（チェックを入れると表示される） -->
+        <div id="gemini-settings" style="display: none;">
+          <label for="gemini-api-key">Gemini APIキー</label>
+          <input
+            type="password"
+            id="gemini-api-key"
+            placeholder="AIzaSy... (Google AI StudioでAPIキーを取得してください)"
+          />
+          <span id="gemini-status">APIキーを入力すると有効になります</span>
+        </div>
+      </section>
+
+      <!-- ② 解析結果カード（読み取り専用の整理済み表示） -->
+      <section class="section-card">
+        <h2>📊 ステップ2：整理された契約情報</h2>
+
+        <div class="result-grid">
+          <!-- 会社名 -->
+          <div class="result-item">
+            <div class="result-label">🏢 会社名</div>
+            <div id="result-company-name" class="result-value empty">—（未入力）</div>
+          </div>
+
+          <!-- 住所 -->
+          <div class="result-item">
+            <div class="result-label">📍 住所</div>
+            <div id="result-address" class="result-value empty">—（未入力）</div>
+          </div>
+
+          <!-- 契約金額 -->
+          <div class="result-item">
+            <div class="result-label">💰 契約金額</div>
+            <div id="result-amount" class="result-value empty">—（未入力）</div>
+          </div>
+
+          <!-- 契約日 -->
+          <div class="result-item">
+            <div class="result-label">📅 契約日</div>
+            <div id="result-contract-date" class="result-value empty">—（未入力）</div>
+          </div>
+
+          <!-- 契約期間 -->
+          <div class="result-item">
+            <div class="result-label">⏱ 契約期間</div>
+            <div id="result-period" class="result-value empty">—（未入力）</div>
+          </div>
+
+          <!-- 契約相手 -->
+          <div class="result-item">
+            <div class="result-label">🤝 契約相手</div>
+            <div id="result-counterparty" class="result-value empty">—（未入力）</div>
+          </div>
+
+          <!-- 備考（横幅いっぱいに表示） -->
+          <div class="result-item notes-item">
+            <div class="result-label">📝 備考</div>
+            <div id="result-notes" class="result-value empty">—（未入力）</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ 手動修正フォーム -->
+      <section class="section-card">
+        <h2>✏️ ステップ3：内容を確認・修正する</h2>
+
+        <div class="form-grid">
+          <!-- 会社名 -->
+          <div class="form-group">
+            <label class="form-label" for="form-company-name">🏢 会社名 *</label>
+            <input
+              type="text"
+              id="form-company-name"
+              class="form-input"
+              placeholder="例：株式会社サンプルテック"
+            />
+          </div>
+
+          <!-- 住所 -->
+          <div class="form-group">
+            <label class="form-label" for="form-address">📍 住所</label>
+            <input
+              type="text"
+              id="form-address"
+              class="form-input"
+              placeholder="例：東京都渋谷区渋谷1-2-3"
+            />
+          </div>
+
+          <!-- 契約金額 -->
+          <div class="form-group">
+            <label class="form-label" for="form-amount">💰 契約金額</label>
+            <input
+              type="text"
+              id="form-amount"
+              class="form-input"
+              placeholder="例：500,000円（税別）"
+            />
+          </div>
+
+          <!-- 契約日 -->
+          <div class="form-group">
+            <label class="form-label" for="form-contract-date">📅 契約日</label>
+            <input
+              type="text"
+              id="form-contract-date"
+              class="form-input"
+              placeholder="例：2026年4月1日"
+            />
+          </div>
+
+          <!-- 契約期間 -->
+          <div class="form-group">
+            <label class="form-label" for="form-period">⏱ 契約期間</label>
+            <input
+              type="text"
+              id="form-period"
+              class="form-input"
+              placeholder="例：1年間（自動更新あり）"
+            />
+          </div>
+
+          <!-- 契約相手 -->
+          <div class="form-group">
+            <label class="form-label" for="form-counterparty">🤝 契約相手</label>
+            <input
+              type="text"
+              id="form-counterparty"
+              class="form-input"
+              placeholder="例：山田太郎様"
+            />
+          </div>
+
+          <!-- 備考（横幅いっぱい） -->
+          <div class="form-group full-width">
+            <label class="form-label" for="form-notes">📝 備考</label>
+            <textarea
+              id="form-notes"
+              class="form-textarea"
+              placeholder="例：支払いは月末締め翌月末払い。変更が生じた場合は事前に連絡すること。"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ 保存ボタン -->
+      <div class="section-card save-section">
+        <button id="save-btn" class="btn btn-success">
+          💾 保存する（JSONダウンロード）
+        </button>
+      </div>
+
+      <!-- ⑤ 保存済み契約一覧 -->
+      <section class="section-card">
+        <h2>📋 ステップ4：保存済み契約一覧</h2>
+        <p class="voice-command-hint">
+          🎤 録音中に <strong>「登録して」「保存して」「追加して」</strong> と言うと、自動で解析・保存されます。
+        </p>
+        <div id="saved-contracts-list">
+          <p class="empty-list">まだ保存された契約はありません。</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== フッター ========== -->
+    <footer class="app-footer">
+      <p>契約書音声入力アプリ — 音声入力 + Gemini AI で業務効率化</p>
+    </footer>
+
+    <!-- トースト通知（右下に一時表示されるメッセージ） -->
+    <div id="toast" class="toast"></div>
+
+    <!-- コンパイル済みTypeScriptを読み込む -->
+    <!-- type="module" を指定することでES Modulesとして動作します -->
+    <script type="module" src="dist/main.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "contract-voice-app",
+  "version": "1.0.0",
+  "description": "契約書の内容を音声で入力して自動で整理するアプリ",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npx http-server . -p 3000 -o",
+    "dev": "concurrently \"npm run watch\" \"npm run serve\""
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "http-server": "^14.1.1",
+    "concurrently": "^8.2.2"
+  }
+}
